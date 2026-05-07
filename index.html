@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion Hub</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    /* Navbar */
+    nav{
+      background:#111;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 40px;
+    }
+
+    nav h1{
+      color:#ff9800;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:20px;
+    }
+
+    nav ul li{
+      cursor:pointer;
+    }
+
+    nav ul li:hover{
+      color:#ff9800;
+    }
+
+    /* Hero Section */
+    .hero{
+      height:90vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1445205170230-053b83016050');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero h2{
+      font-size:55px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      font-size:22px;
+      margin-bottom:25px;
+    }
+
+    .hero button{
+      padding:12px 25px;
+      border:none;
+      background:#ff9800;
+      color:white;
+      font-size:18px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    .hero button:hover{
+      background:#e68900;
+    }
+
+    /* Products */
+    .products{
+      padding:50px 20px;
+    }
+
+    .products h2{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:35px;
+      color:#333;
+    }
+
+    .product-container{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:30px;
+    }
+
+    .card{
+      width:280px;
+      background:white;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      text-align:center;
+      padding:15px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#ff9800;
+      font-size:22px;
+      margin-bottom:10px;
+      font-weight:bold;
+    }
+
+    .card-content button{
+      padding:10px 20px;
+      border:none;
+      background:#111;
+      color:white;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .card-content button:hover{
+      background:#ff9800;
+    }
+
+    /* Footer */
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:30px;
+    }
+
+    #cart{
+      background:red;
+      padding:3px 8px;
+      border-radius:50%;
+      font-size:14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>Fashion Hub</h1>
+
+    <ul>
+      <li>Home</li>
+      <li>Shop</li>
+      <li>Contact</li>
+      <li>🛒 Cart <span id="cart">0</span></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Latest Fashion Collection</h2>
+    <p>Upgrade your style with trendy outfits.</p>
+
+    <button onclick="welcomeMsg()">
+      Shop Now
+    </button>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products">
+
+    <h2>Popular Products</h2>
+
+    <div class="product-container">
+
+      <!-- Product 1 -->
+      <div class="card">
+        <img src="rohi.jpeg" alt="Casual T-Shirt">
+
+        <div class="card-content">
+          <h3>Casual T-Shirt</h3>
+          <p class="price">₹799</p>
+
+          <button onclick="addToCart()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246"
+        alt="Jacket">
+
+        <div class="card-content">
+          <h3>Stylish Jacket</h3>
+          <p class="price">₹1999</p>
+
+          <button onclick="addToCart()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f"
+        alt="Dress">
+
+        <div class="card-content">
+          <h3>Fashion Dress</h3>
+          <p class="price">₹1499</p>
+
+          <button onclick="addToCart()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Fashion Hub | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    let count = 0;
+
+    function addToCart(){
+      count++;
+      document.getElementById("cart").innerText = count;
+
+      alert("Product Added to Cart!");
+    }
+
+    function welcomeMsg(){
+      alert("Welcome to Fashion Hub!");
+    }
+  </script>
+
+</body>
+</html>
